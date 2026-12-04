@@ -95,6 +95,8 @@ button:hover { background: var(--white); border-color: var(--white); color: #0b0
 .legal .links { margin-top: 40px; }
 .legal h2 { margin-top: 34px; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 .legal p { margin-top: 6px; color: var(--dim); }
+.legal h3 { margin-top: 18px; font-size: 13px; font-weight: 500; }
+.legal p a { text-decoration: underline; }
 
 /* ---------- Logo-Auftakt beim Laden ---------- */
 .intro { display: none; }
