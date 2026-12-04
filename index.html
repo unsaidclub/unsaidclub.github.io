@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unsaid</title>
+<meta name="description" content="unsaid. Let performance speak. Sportswear for running, strength and court.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Auftakt nur, wenn Bewegung erwünscht ist. Ohne JavaScript bleibt die Seite normal sichtbar.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-on");
+</script>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="intro" aria-hidden="true"><img src="assets/logo-weiss.png" alt=""></div>
+
+<main class="screen">
+  <div class="box">
+    <div class="logo"><img src="assets/logo-weiss.png" alt="unsaid"></div>
+
+    <h1>Something’s in the making.</h1>
+
+    <div class="copy">
+      <p class="slogan">let performance speak.</p>
+      <p>Drop 01 is coming.</p>
+    </div>
+
+    <p class="lead">Get notified</p>
+
+    <form id="anmeldung" novalidate>
+      <div class="row">
+        <input type="email" id="mail" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+        <button type="submit">Notify me</button>
+      </div>
+      <label class="agree">
+        <input type="checkbox" id="ok" required>
+        <span>I agree to receive emails from unsaid. See the <a href="legal.html#privacy">privacy policy</a>.</span>
+      </label>
+      <p class="msg" aria-live="polite"></p>
+    </form>
+
+    <nav class="links" aria-label="Legal">
+      <a href="legal.html#notice">Legal notice</a>
+      <span aria-hidden="true">/</span>
+      <a href="legal.html#privacy">Privacy policy</a>
+    </nav>
+  </div>
+</main>
+
+<script src="effekte.js"></script>
+<script>
+  // Noch kein Versanddienst angeschlossen: die Adresse wird nirgends gespeichert.
+  const form = document.getElementById("anmeldung");
+  const mail = document.getElementById("mail");
+  const ok = document.getElementById("ok");
+  const msg = form.querySelector(".msg");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!mail.value.trim() || !mail.checkValidity()) { msg.textContent = "Please enter a valid email address."; mail.focus(); return; }
+    if (!ok.checked) { msg.textContent = "Please confirm that you would like to receive emails from us."; ok.focus(); return; }
+    form.reset();
+    msg.textContent = "Thank you.";
+  });
+</script>
+</body>
+</html>
