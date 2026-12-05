@@ -108,13 +108,21 @@ button:hover { background: var(--white); border-color: var(--white); color: #0b0
 }
 .intro-on .intro img {
   width: min(60vw, 420px); height: auto;
-  clip-path: inset(0 100% 0 0);
-  animation: aufziehen 1s cubic-bezier(0.7, 0, 0.2, 1) 0.2s forwards;
+  /* Start: nur das "un" (linke 32,7 % des Schriftzugs), mittig. Dann wird "said" herausgezogen. */
+  clip-path: inset(0 67.3% 0 0);
+  translate: 33.65% 0;
+  opacity: 0;
+  animation: aufziehen 1.5s linear 0.2s forwards;
   transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
   will-change: transform;
 }
 .intro-on .intro.geht { background-color: rgba(11, 13, 17, 0); }
-@keyframes aufziehen { to { clip-path: inset(0 0 0 0); } }
+@keyframes aufziehen {
+  0%   { clip-path: inset(0 67.3% 0 0); translate: 33.65% 0; opacity: 0; }
+  22%  { clip-path: inset(0 67.3% 0 0); translate: 33.65% 0; opacity: 1; }
+  42%  { clip-path: inset(0 67.3% 0 0); translate: 33.65% 0; opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+  100% { clip-path: inset(0 0 0 0); translate: 0 0; opacity: 1; }
+}
 
 .intro-on .box > * { opacity: 0; }
 .intro-done .box > *:not(.logo) { animation: herein 0.8s ease both; }

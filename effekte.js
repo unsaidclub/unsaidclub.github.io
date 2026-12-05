@@ -27,7 +27,8 @@
   }
 
   /* ---------- Logo-Auftakt ----------
-     Das Logo wird groß aufgezogen, fährt dann an seinen Platz, danach erscheint der Text.
+     Erst steht nur das "un" groß in der Mitte, dann zieht es den Rest des Schriftzugs heraus.
+     Danach fährt das Logo an seinen Platz und der Text erscheint.
      Die Klasse "intro-on" setzt ein kleines Skript im <head>, damit nichts aufblitzt. */
   const root = document.documentElement;
   const intro = document.querySelector(".intro");
@@ -52,7 +53,7 @@
     setTimeout(fertig, 950);
   };
 
-  // 0,2 s Pause + 1,0 s Aufziehen + kurzer Halt, dann an den Platz fahren.
-  const start = () => setTimeout(fahren, 1550);
+  // 0,2 s Pause + 1,5 s Auftakt ("un" erscheint, dann wird "said" herausgezogen) + kurzer Halt, dann an den Platz fahren.
+  const start = () => setTimeout(fahren, 2050);
   if (gross.complete) start(); else { gross.addEventListener("load", start); gross.addEventListener("error", fertig); }
 })();
