@@ -10,8 +10,9 @@
 <link rel="apple-touch-icon" href="assets/favicon.png?v=2">
 <link rel="stylesheet" href="style.css">
 <script>
-  // Auftakt nur, wenn Bewegung erwünscht ist. Ohne JavaScript bleibt die Seite normal sichtbar.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-on");
+  // Logo-Auftakt auf allen Geräten, auch wenn am Handy "Bewegung reduzieren" aktiv ist.
+  // Ohne JavaScript bleibt die Seite normal sichtbar.
+  document.documentElement.classList.add("intro-on");
 </script>
 </head>
 <body>
